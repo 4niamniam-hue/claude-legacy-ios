@@ -1,0 +1,25 @@
+name: Build IPA
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Show commit
+        run: git log -1 --oneline
+
+      - name: Build unsigned IPA
+        run: |
+          chmod +x build.sh
+          ./build.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ClaudeLegacy-ipa
+          path: build/output/ClaudeLegacy.ipa
