@@ -1,4 +1,12 @@
 (function () {
+    // Experimental: iOS 16 WebKit crashes in CSS Grid layout (GridIterator::nextGridItem).
+  try {
+    var st = document.createElement("style");
+    st.textContent =
+      ".grid,.inline-grid,[class*='grid-cols'],[class*='grid-rows']" +
+      "{display:flex !important;flex-wrap:wrap !important;}";
+    (document.head || document.documentElement).appendChild(st);
+  } catch (e) {}
   // The inline sign-in script probes lookbehind before the transpiler sees it.
   // Bypass only that constructor probe; actual patterns use removeLookbehind.
   var NativeRegExp = window.RegExp;
